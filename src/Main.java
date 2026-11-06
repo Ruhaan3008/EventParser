@@ -20,6 +20,9 @@ public class Main {
         try {
             Parser parser = new Parser(path);
             parser.Parse();
+
+            EventTable eventTable = new EventTable();
+            eventTable.AddEvents(parser.GetTokenList());
         } catch (ParseException e){
             System.out.println(e.getMessage());
         }

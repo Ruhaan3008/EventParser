@@ -1,8 +1,8 @@
 import java.util.HashMap;
 
 public class LookUpTable {
-    int indexUsed = 0;
-    public HashMap<Integer, String> namesMap;
+    private int indexUsed = 0;
+    private HashMap<Integer, String> namesMap;
 
     public LookUpTable(){
         namesMap = new HashMap<>();
