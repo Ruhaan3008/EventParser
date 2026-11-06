@@ -1,14 +1,18 @@
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.text.ParseException;
+import java.util.IllegalFormatWidthException;
 import java.util.Scanner;
 
 public class Parser {
+    public static final int EXPECTED_FIELD_COUNT = 11;
     private final String filePath;
+
     public Parser(String path){
         filePath = path;
     }
 
-     void Parse(){
+     void Parse() throws ParseException{
         System.out.println(filePath);
         Scanner file;
         try {
@@ -19,7 +23,43 @@ public class Parser {
         }
         while(file.hasNextLine()){
             String line = file.nextLine();
-            System.out.println(line);
+            String[] tokens = Tokenize(line);
+
+            for(String token : tokens){
+                System.out.println(token);
+            }
         }
      }
+
+    private static String[] Tokenize(String line) throws ParseException{
+        String[] tokens = new String[EXPECTED_FIELD_COUNT];
+
+        char[] charArray = line.toCharArray();
+        String buff = "";
+        int i = 0;
+        for (char c : charArray){
+            if (i >= EXPECTED_FIELD_COUNT){
+                System.out.println("Token loop i exceeded: " + i);
+            }
+
+            if (c == '|') {
+                tokens[i] = buff;
+                buff = "";
+                i++;
+                continue;
+            }
+
+            buff += c;
+        }
+
+        tokens[i] = buff;
+
+        if (i != EXPECTED_FIELD_COUNT - 1){
+            //this seemed like the most relevant exception
+            //just scrolled through the intellij autofill and found this
+            throw new ParseException(line, i);
+        }
+
+        return tokens;
+    }
 }

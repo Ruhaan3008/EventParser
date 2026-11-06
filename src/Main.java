@@ -1,9 +1,11 @@
+import java.text.ParseException;
+
 public class Main {
     public static final String DEFAULT_FILE_PATH = "res/historicalData.txt";
 
     public static void main(String[] args){
         System.out.println("Hello World");
-        String path = "";
+        String path;
         if (args.length == 1){
             path = args[0];
         }
@@ -15,7 +17,11 @@ public class Main {
             path = DEFAULT_FILE_PATH;
         }
 
-        Parser parser = new Parser(path);
-        parser.Parse();
+        try {
+            Parser parser = new Parser(path);
+            parser.Parse();
+        } catch (ParseException e){
+            System.out.println(e.getMessage());
+        }
     }
 }
