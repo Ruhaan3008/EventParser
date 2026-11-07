@@ -7,7 +7,7 @@ import java.util.List;
 //Search by specific year
 //search between a start and end year
 //search by country
-//search by
+//search by category
 public class EventTable {
     private LookUpTable countryLUT = new LookUpTable();
     private LookUpTable categoryLUT = new LookUpTable();
@@ -20,7 +20,9 @@ public class EventTable {
         }
 
         for (var event : events){
-            System.out.println(event.toString());
+            String country = countryLUT.GetName(event.country);
+            String category = categoryLUT.GetName(event.category);
+            System.out.println(event.getString(category, country));
         }
     }
 
@@ -60,15 +62,15 @@ public class EventTable {
         int startYear;
         int endYear;
 
-        public String toString(){
+        public String getString(String t_category, String t_country){
             return
                     "ID: " + id + "\n" +
                     "Date: " + date + "\n" +
                     "Event Name: " + name + "\n" +
-                    "Category: " + category + "\n" +
+                    "Category: " + t_category + "\n" +
                     "Place: " + place + "\n" +
                     "Region: " + region + "\n" +
-                    "Country: " + country + "\n" +
+                    "Country: " + t_country + "\n" +
                     "Character: " + character + "\n" +
                     "Character Role: " + characterRole + "\n" +
                     "Start Year: " + startYear + "\n" +
