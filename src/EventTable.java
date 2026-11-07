@@ -18,12 +18,6 @@ public class EventTable {
         for (RawTokens rawTokens : rawTokenList){
             this.AddEvent(rawTokens);
         }
-
-        for (var event : events){
-            String country = countryLUT.GetName(event.country);
-            String category = categoryLUT.GetName(event.category);
-            System.out.println(event.getString(category, country));
-        }
     }
 
     public void AddEvent(RawTokens tokens){
@@ -38,10 +32,21 @@ public class EventTable {
         event.country = countryLUT.GetIndex(tokens.country);
         event.character = tokens.character;
         event.characterRole = tokens.characterRole;
-        event.startYear = StringToInt(tokens.startYear);
-        event.endYear = StringToInt(tokens.endYear);
+
+
+        int startYear = StringToInt(tokens.startYear);
+        int endYear = StringToInt(tokens.endYear);
+
+        event.timeSpan = new YearSpan(startYear, endYear);
 
         events.add(event);
+    }
+
+    //private because this would require exposing event class
+    private String GetEventString(Event event){
+        String country = countryLUT.GetName(event.country);
+        String category = categoryLUT.GetName(event.category);
+        return event.getString(category, country);
     }
 
     private static int StringToInt(String number){
@@ -59,8 +64,7 @@ public class EventTable {
         int country;
         String character;
         String characterRole;
-        int startYear;
-        int endYear;
+        YearSpan timeSpan;
 
         public String getString(String t_category, String t_country){
             return
@@ -73,9 +77,36 @@ public class EventTable {
                     "Country: " + t_country + "\n" +
                     "Character: " + character + "\n" +
                     "Character Role: " + characterRole + "\n" +
-                    "Start Year: " + startYear + "\n" +
-                    "End Year: " + endYear
+                    "Start Year: " + timeSpan.startYear + "\n" +
+                    "End Year: " + timeSpan.endYear
                     ;
         }
     }
+
+    //object is like void* from c/cpp
+    //returns event string
+    public String Search (SearchCriteria criteria, Object toSearch){
+        Event event = new Event();
+        switch(criteria){
+            case YEAR:
+                int year = (Integer) toSearch;
+                break;
+
+            case YEAR_SPAN:
+                YearSpan timeSpan = (YearSpan) toSearch;
+                break;
+
+            case COUNTRY:
+                String country = (String) toSearch;
+                break;
+
+            case CATEGORY:
+                String category = (String) toSearch;
+                System.out.println();
+                break;
+        }
+
+        return this.GetEventString(event);
+    }
+
 }
