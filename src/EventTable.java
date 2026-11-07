@@ -2,6 +2,7 @@
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 //requirements:
 //Search by specific year
@@ -9,104 +10,123 @@ import java.util.List;
 //search by country
 //search by category
 public class EventTable {
+    //optimizes string compares for country and category into int compares
     private LookUpTable countryLUT = new LookUpTable();
     private LookUpTable categoryLUT = new LookUpTable();
 
-    private List<Event> events = new ArrayList<Event>();
+    private List<SearchEvent> searchEvents = new ArrayList<SearchEvent>();
+    private List<Event> events = new ArrayList<>();
 
-    public void AddEvents(RawTokens[] rawTokenList){
-        for (RawTokens rawTokens : rawTokenList){
-            this.AddEvent(rawTokens);
+    public void AddEvents(Event[] rawTokenList){
+        for (Event event : rawTokenList){
+            this.AddEvent(event);
         }
     }
 
-    public void AddEvent(RawTokens tokens){
-        Event event = new Event();
+    public void AddEvent(Event tokens){
+        SearchEvent event = new SearchEvent();
 
         event.id = StringToInt(tokens.id);
-        event.date = tokens.date;
-        event.name = tokens.name;
-        event.category = categoryLUT.GetIndex(tokens.category);
-        event.place = tokens.place;
-        event.region = tokens.region;
-        event.country = countryLUT.GetIndex(tokens.country);
-        event.character = tokens.character;
-        event.characterRole = tokens.characterRole;
 
+        event.category = categoryLUT.GetIndex(tokens.category);
+        event.country = countryLUT.GetIndex(tokens.country);
 
         int startYear = StringToInt(tokens.startYear);
         int endYear = StringToInt(tokens.endYear);
 
         event.timeSpan = new YearSpan(startYear, endYear);
 
-        events.add(event);
+        searchEvents.add(event);
+        events.add(tokens);
     }
 
     //private because this would require exposing event class
-    private String GetEventString(Event event){
-        String country = countryLUT.GetName(event.country);
-        String category = categoryLUT.GetName(event.category);
-        return event.getString(category, country);
+    private String GetEventString(SearchEvent searchEvent){
+        int id = searchEvent.id;
+        String isStr = "" + id;
+        for (Event event : events){
+            if (Objects.equals(event.id, isStr)){
+                return event.toString();
+            }
+        }
+        return "";
+    }
+
+    private Event GetEvent(SearchEvent searchEvent){
+        int id = searchEvent.id;
+        String isStr = "" + id;
+        for (Event event : events){
+            if (Objects.equals(event.id, isStr)){
+                return event;
+            }
+        }
+        return null;
     }
 
     private static int StringToInt(String number){
         return Integer.parseInt(number);
     }
 
-    //internal class, do not expose
-    private static class Event{
-        int id;
-        String date;
-        String name; //called as event int eh project spec uml
-        int category;
-        String place;
-        String region;
-        int country;
-        String character;
-        String characterRole;
-        YearSpan timeSpan;
-
-        public String getString(String t_category, String t_country){
-            return
-                    "ID: " + id + "\n" +
-                    "Date: " + date + "\n" +
-                    "Event Name: " + name + "\n" +
-                    "Category: " + t_category + "\n" +
-                    "Place: " + place + "\n" +
-                    "Region: " + region + "\n" +
-                    "Country: " + t_country + "\n" +
-                    "Character: " + character + "\n" +
-                    "Character Role: " + characterRole + "\n" +
-                    "Start Year: " + timeSpan.startYear + "\n" +
-                    "End Year: " + timeSpan.endYear
-                    ;
-        }
-    }
-
     //object is like void* from c/cpp
     //returns event string
-    public String Search (SearchCriteria criteria, Object toSearch){
-        Event event = new Event();
+    public Event[] Search (SearchCriteria criteria, Object toSearch){
+        SearchEvent[] matches = null;
         switch(criteria){
             case YEAR:
                 int year = (Integer) toSearch;
+                matches = SearchYear(year);
                 break;
 
             case YEAR_SPAN:
+                System.out.println("Not implemented for time span");
                 YearSpan timeSpan = (YearSpan) toSearch;
                 break;
 
             case COUNTRY:
+                System.out.println("Not implemented for country");
                 String country = (String) toSearch;
                 break;
 
             case CATEGORY:
+                System.out.println("Not implemented for category");
                 String category = (String) toSearch;
                 System.out.println();
                 break;
         }
 
-        return this.GetEventString(event);
+        if (matches == null){
+            return new Event[0];
+        }
+
+        Event[] results = new Event[matches.length];
+
+        for (int i = 0; i < results.length; i++ ){
+            results[i] = GetEvent(matches[i]);
+        }
+
+        return results;
     }
 
+    private SearchEvent[] SearchYear(int year){
+        List<SearchEvent> matches = new ArrayList<>();
+
+        for (SearchEvent event : searchEvents){
+            if (!event.timeSpan.InYearSpan(year)){
+                continue;
+            }
+
+            matches.add(event);
+        }
+
+        return matches.toArray(new SearchEvent[0]);
+    }
+
+    //internal class, do not expose
+    //optimized for searching
+    private static class SearchEvent {
+        int id;
+        int category;
+        int country;
+        YearSpan timeSpan;
+    }
 }

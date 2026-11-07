@@ -2,7 +2,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.text.ParseException;
 import java.util.ArrayList;
-import java.util.IllegalFormatWidthException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -10,19 +9,18 @@ public class Parser {
     public static final int EXPECTED_FIELD_COUNT = 11;
     private final String filePath;
 
-    private List<RawTokens> rawTokensList;
+    private List<Event> eventList;
 
     public Parser(String path){
         filePath = path;
-        rawTokensList = new ArrayList<>();
+        eventList = new ArrayList<>();
     }
 
-    public RawTokens[] GetTokenList(){
-        return rawTokensList.toArray(new RawTokens[0]);
+    public Event[] GetTokenList(){
+        return eventList.toArray(new Event[0]);
     }
 
      public void Parse() throws ParseException{
-        System.out.println(filePath);
         Scanner file;
         try {
             file = new Scanner(new File(filePath));
@@ -32,13 +30,13 @@ public class Parser {
         }
         while(file.hasNextLine()){
             String line = file.nextLine();
-            RawTokens tokens = Tokenize(line);
+            Event tokens = Tokenize(line);
 
-            rawTokensList.add(tokens);
+            eventList.add(tokens);
         }
      }
 
-    private static RawTokens Tokenize(String line) throws ParseException{
+    private static Event Tokenize(String line) throws ParseException{
         String[] tokens = new String[EXPECTED_FIELD_COUNT];
 
         char[] charArray = line.toCharArray();
@@ -67,6 +65,6 @@ public class Parser {
             throw new ParseException(line, i);
         }
 
-        return new RawTokens(tokens);
+        return new Event(tokens);
     }
 }

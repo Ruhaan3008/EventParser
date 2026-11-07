@@ -4,7 +4,6 @@ public class Main {
     public static final String DEFAULT_FILE_PATH = "res/historicalData.txt";
 
     public static void main(String[] args){
-        System.out.println("Hello World");
         String path;
         if (args.length == 1){
             path = args[0];
@@ -23,6 +22,12 @@ public class Main {
 
             EventTable eventTable = new EventTable();
             eventTable.AddEvents(parser.GetTokenList());
+
+            var res = eventTable.Search(SearchCriteria.YEAR, 1534);
+
+            for (var str : res){
+                System.out.println(str.toString(true));
+            }
         } catch (ParseException e){
             System.out.println(e.getMessage());
         }
