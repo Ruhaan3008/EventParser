@@ -13,7 +13,7 @@ public class LookUpTable {
     private final List<String> namesMap;
 
     public LookUpTable(){
-        namesMap = new ArrayList<String>();
+        namesMap = new ArrayList<>();
     }
 
     public int GetIndex(String name){

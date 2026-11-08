@@ -79,9 +79,12 @@ public class Event {
 
     private void AddHeading(StringBuilder builder, String heading){
         builder.append(heading);
-        for (int i = 0; i < HEADING_PRINT_ALIGNMENT - heading.length(); i++){
-            builder.append(" ");
-        }
+
+        int padding = HEADING_PRINT_ALIGNMENT - heading.length();
+        if (padding < 0){ return; }
+
+        //found out about this amazing func called repeat
+        builder.append(" ".repeat(padding));
     }
     private void AddContent(StringBuilder builder, String content){
         builder.append(content).append('\n');

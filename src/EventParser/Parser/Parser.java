@@ -44,7 +44,7 @@ public class Parser {
         String[] tokens = new String[EXPECTED_FIELD_COUNT];
 
         char[] charArray = line.toCharArray();
-        String buff = "";
+        StringBuilder buff = new StringBuilder();
         int i = 0;
         for (char c : charArray){
             if (i >= EXPECTED_FIELD_COUNT){
@@ -52,16 +52,16 @@ public class Parser {
             }
 
             if (c == '|') {
-                tokens[i] = buff;
-                buff = "";
+                tokens[i] = buff.toString();
+                buff = new StringBuilder();
                 i++;
                 continue;
             }
 
-            buff += c;
+            buff.append(c);
         }
 
-        tokens[i] = buff;
+        tokens[i] = buff.toString();
 
         if (i != EXPECTED_FIELD_COUNT - 1){
             //this seemed like the most relevant exception
