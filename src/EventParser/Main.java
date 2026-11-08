@@ -1,3 +1,9 @@
+package EventParser;
+
+import EventParser.EventTable.EventTable;
+import EventParser.EventTable.SearchCriteria;
+import EventParser.Parser.Parser;
+
 import java.text.ParseException;
 
 public class Main {

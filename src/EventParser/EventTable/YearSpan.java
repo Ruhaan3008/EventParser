@@ -1,3 +1,5 @@
+package EventParser.EventTable;
+
 public class YearSpan {
     int startYear;
     int endYear;

@@ -1,4 +1,7 @@
+package EventParser.EventTable;
 //meant to be optimized look up table to the events
+
+import EventParser.Event;
 
 import java.util.ArrayList;
 import java.util.List;

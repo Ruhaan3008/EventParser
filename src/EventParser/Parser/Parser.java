@@ -1,3 +1,7 @@
+package EventParser.Parser;
+
+import EventParser.Event;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.text.ParseException;

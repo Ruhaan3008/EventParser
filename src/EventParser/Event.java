@@ -1,18 +1,20 @@
+package EventParser;
+
 //this is to avoid using magic numbers
 //this does not transform the data in any way
 //just makes it easier to get the necessary field
 public class Event {
-    String id;
-    String date;
-    String name; //called as event int eh project spec uml
-    String category;
-    String place;
-    String region;
-    String country;
-    String character;
-    String characterRole;
-    String startYear;
-    String endYear;
+    public String id;
+    public String date;
+    public String name; //called as event int eh project spec uml
+    public String category;
+    public String place;
+    public String region;
+    public String country;
+    public String character;
+    public String characterRole;
+    public String startYear;
+    public String endYear;
 
     public static final int HEADING_PRINT_ALIGNMENT = 20;
 
