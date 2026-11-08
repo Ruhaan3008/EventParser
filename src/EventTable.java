@@ -78,19 +78,18 @@ public class EventTable {
                 break;
 
             case YEAR_SPAN:
-                System.out.println("Not implemented for time span");
                 YearSpan timeSpan = (YearSpan) toSearch;
+                matches = SearchYearSpan(timeSpan);
                 break;
 
             case COUNTRY:
-                System.out.println("Not implemented for country");
                 String country = (String) toSearch;
+                matches = SearchCountry(country);
                 break;
 
             case CATEGORY:
-                System.out.println("Not implemented for category");
                 String category = (String) toSearch;
-                System.out.println();
+                matches = SearchCategory(category);
                 break;
         }
 
@@ -111,7 +110,51 @@ public class EventTable {
         List<SearchEvent> matches = new ArrayList<>();
 
         for (SearchEvent event : searchEvents){
-            if (!event.timeSpan.InYearSpan(year)){
+            if (!event.timeSpan.YearInYearSpan(year)){
+                continue;
+            }
+
+            matches.add(event);
+        }
+
+        return matches.toArray(new SearchEvent[0]);
+    }
+
+    private SearchEvent[] SearchYearSpan(YearSpan yearSpan){
+        List<SearchEvent> matches = new ArrayList<>();
+
+        for (SearchEvent event : searchEvents){
+            if (!event.timeSpan.InYearSpan(yearSpan)){
+                continue;
+            }
+            matches.add(event);
+        }
+        return matches.toArray(new SearchEvent[0]);
+    }
+
+    private SearchEvent[] SearchCountry(String country){
+        int index = countryLUT.GetIndex(country);
+
+        List<SearchEvent> matches = new ArrayList<>();
+
+        for (SearchEvent event : searchEvents){
+            if (event.country != index){
+                continue;
+            }
+
+            matches.add(event);
+        }
+
+        return matches.toArray(new SearchEvent[0]);
+    }
+
+    private SearchEvent[] SearchCategory(String category){
+        int index = categoryLUT.GetIndex(category);
+
+        List<SearchEvent> matches = new ArrayList<>();
+
+        for (SearchEvent event : searchEvents){
+            if (event.category != index){
                 continue;
             }
 

@@ -23,7 +23,7 @@ public class Main {
             EventTable eventTable = new EventTable();
             eventTable.AddEvents(parser.GetTokenList());
 
-            var res = eventTable.Search(SearchCriteria.YEAR, 1534);
+            var res = eventTable.Search(SearchCriteria.CATEGORY, "Law");
 
             for (var str : res){
                 System.out.println(str.toString(true));
