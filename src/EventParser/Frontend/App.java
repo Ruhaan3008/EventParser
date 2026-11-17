@@ -3,6 +3,7 @@ package EventParser.Frontend;
 import EventParser.EventTable.EventTable;
 
 public class App {
+    public static final int MENU_OPTION_SPACING = 12;
     private Console console;
 
     public AppContext context;
@@ -19,19 +20,30 @@ public class App {
         this.eventTable = eventTable;
         console = new Console();
 
-        context = new AppContext(this, console);
+        context = new AppContext(this, console, eventTable);
     }
 
     public void Run(){
         while (ShouldRun) {
             for (int i = 0; i < mainMenu.OptionCount(); i++) {
-                console.printLine(mainMenu.Options(i));
+                StringBuilder str = new StringBuilder(mainMenu.Options(i));
+
+                int spacingCount = MENU_OPTION_SPACING - mainMenu.Options(i).length();
+                spacingCount = Math.max(spacingCount, 0);
+
+                str.append(".".repeat(spacingCount));
+                str.append(i + 1);
+
+                console.printLine(str.toString());
             }
 
             int input = console.readInt("Select an Option: ");
-
-            var func = mainMenu.OptionFunction(input - 1);
-            func.apply(context);
+            try {
+                var func = mainMenu.OptionFunction(input - 1);
+                func.apply(context);
+            } catch (RuntimeException e) {
+                console.printLine("Invalid option selected!!");
+            }
         }
     }
 }

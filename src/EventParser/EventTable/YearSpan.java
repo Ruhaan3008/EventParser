@@ -1,8 +1,8 @@
 package EventParser.EventTable;
 
 public class YearSpan {
-    int startYear;
-    int endYear;
+    public int startYear;
+    public int endYear;
 
     public YearSpan(int startYear, int endYear){
         //the values are flipped

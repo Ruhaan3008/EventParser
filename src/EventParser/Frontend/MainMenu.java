@@ -1,5 +1,8 @@
 package EventParser.Frontend;
 
+import EventParser.EventTable.SearchCriteria;
+import EventParser.EventTable.YearSpan;
+
 import java.util.List;
 import java.util.function.Function;
 
@@ -44,13 +47,46 @@ public class MainMenu implements Menu {
         return functions.get(index);
     }
 
-    public static boolean ListFunction(AppContext console){
-        console.printLine("List Option Function running");
+    public static boolean ListFunction(AppContext context){
+        int startYear = context.ReadInt("Enter start year: ");
+        int endYear = context.ReadInt("Enter end year: ");
+
+        YearSpan yearSpan = new YearSpan(startYear, endYear);
+
+        var events = context.Search(SearchCriteria.YEAR_SPAN, yearSpan);
+
+        if (events.length <= 0){
+            StringBuilder str = new StringBuilder("No event in were found between ");
+            str.append(yearSpan.startYear);
+            str.append(" and ");
+            str.append(yearSpan.endYear);
+
+            context.printLine(str.toString());
+            return false;
+        }
+
+        for (var event : events){
+            context.printLine(event.toString());
+        }
         return true;
     }
 
-    public static boolean SelectFunction(AppContext console){
-        console.printLine("Select Option Function running");
+    public static boolean SelectFunction(AppContext context){
+        int year = context.ReadInt("Enter a Year: ");
+        var events = context.Search(SearchCriteria.YEAR, year);
+        if (events.length <= 0){
+            context.printLine("No event found found for Year " + year);
+            return false;
+        }
+        else if (events.length > 1){
+            context.printLine("Multiple events were found for this year.");
+            context.printLine();
+        }
+
+        for (var event : events){
+            context.printLine(event.toString());
+        }
+
         return true;
     }
 
@@ -59,9 +95,9 @@ public class MainMenu implements Menu {
         return true;
     }
 
-    public static boolean ExitFunction(AppContext console){
-        console.printLine("Exit Option Function running");
-        console.StopApp();
+    public static boolean ExitFunction(AppContext context){
+        context.printLine("Closing the Program...");
+        context.StopApp();
         return true;
     }
 
