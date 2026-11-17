@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Objects;
 
 //requirements:
-//Search by specific year
-//search between a start and end year
-//search by country
-//search by category
+//Search by specific year : done
+//search between a start and end year : done
+//search by country : done
+//search by category : done
 public class EventTable {
     //optimizes string compares for country and category into int compares
     private LookUpTable countryLUT = new LookUpTable();

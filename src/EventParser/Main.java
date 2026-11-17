@@ -2,6 +2,8 @@ package EventParser;
 
 import EventParser.EventTable.EventTable;
 import EventParser.EventTable.SearchCriteria;
+import EventParser.Frontend.App;
+import EventParser.Frontend.Console;
 import EventParser.Parser.Parser;
 
 import java.text.ParseException;
@@ -22,6 +24,8 @@ public class Main {
             path = DEFAULT_FILE_PATH;
         }
 
+        Console console = new Console();
+
         try {
             Parser parser = new Parser(path);
             parser.Parse();
@@ -31,8 +35,12 @@ public class Main {
 
             var res = eventTable.Search(SearchCriteria.CATEGORY, "Law");
 
+
+            App app = new App(eventTable);
+            app.Run();
+
             for (var str : res){
-                System.out.println(str.toString(true));
+                //console.printLine(str.toString(true));
             }
         } catch (ParseException e){
             System.out.println(e.getMessage());
