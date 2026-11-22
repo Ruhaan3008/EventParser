@@ -23,6 +23,7 @@ public class AppContext {
     public int ReadInt(String prompt){
         return console.readInt(prompt);
     }
+    public String ReadString(String prompt){ return console.readString(prompt);}
 
     public void printLine(String out){
         console.printLine(out);
@@ -37,6 +38,8 @@ public class AppContext {
     }
 
     public Event[] Search(SearchCriteria criteria, Object toSearch){return searchTable.Search(criteria, toSearch);}
+
+    public void SwitchMenu(Menu menu){ app.SwitchMenu(menu);}
 
     public void StopApp(){
         app.ShouldRun = false;

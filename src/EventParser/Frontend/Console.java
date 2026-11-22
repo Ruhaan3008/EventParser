@@ -23,13 +23,34 @@ public class Console {
                 isValidInput = true;
             }
             catch(Exception e){
-                this.print("Invalid!! You need to enter a whole number.");
+                this.printLine("Invalid!! You need to enter a whole number.");
                 this.printLine(prompt);
                 scanner.next();
             }
         }
         
         return input;
+    }
+
+    public String readString(String prompt){
+        this.print(prompt);
+        boolean isValidInput = false;
+
+        String input = "";
+
+        while(!isValidInput){
+            try{
+                input = scanner.next();
+                isValidInput = true;
+            }
+            catch(Exception e){
+                this.printLine("Invalid!! You need to enter a word.");
+                this.printLine(prompt);
+                scanner.next();
+            }
+        }
+
+        return input.trim();
     }
 
     public void printLine(String message){

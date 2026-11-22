@@ -4,11 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LookUpTable {
-    //so hash maps are not the way to go
-    //i need some way to look either of the pair values...
-    //this is not gonna be fun
-    //notes at the bottom
-
     //index of name is the actual index
     private final List<String> namesMap;
 

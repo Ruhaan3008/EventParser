@@ -90,8 +90,8 @@ public class MainMenu implements Menu {
         return true;
     }
 
-    public static boolean SearchFunction(AppContext console){
-        console.printLine("Search Option Function running");
+    public static boolean SearchFunction(AppContext context){
+        context.SwitchMenu(new SearchMenu());
         return true;
     }
 
@@ -100,7 +100,4 @@ public class MainMenu implements Menu {
         context.StopApp();
         return true;
     }
-
-
-
 }

@@ -10,7 +10,7 @@ public class App {
 
     private EventTable eventTable;
 
-    private Menu mainMenu = new MainMenu();
+    private Menu menu = new MainMenu();
 
     public Console GetConsole() {return console;}
 
@@ -25,10 +25,10 @@ public class App {
 
     public void Run(){
         while (ShouldRun) {
-            for (int i = 0; i < mainMenu.OptionCount(); i++) {
-                StringBuilder str = new StringBuilder(mainMenu.Options(i));
+            for (int i = 0; i < menu.OptionCount(); i++) {
+                StringBuilder str = new StringBuilder(menu.Options(i));
 
-                int spacingCount = MENU_OPTION_SPACING - mainMenu.Options(i).length();
+                int spacingCount = MENU_OPTION_SPACING - menu.Options(i).length();
                 spacingCount = Math.max(spacingCount, 0);
 
                 str.append(".".repeat(spacingCount));
@@ -39,11 +39,15 @@ public class App {
 
             int input = console.readInt("Select an Option: ");
             try {
-                var func = mainMenu.OptionFunction(input - 1);
+                var func = menu.OptionFunction(input - 1);
                 func.apply(context);
             } catch (RuntimeException e) {
                 console.printLine("Invalid option selected!!");
             }
         }
+    }
+
+    public void SwitchMenu(Menu menu){
+        this.menu = menu;
     }
 }
