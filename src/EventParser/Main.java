@@ -3,7 +3,7 @@ package EventParser;
 import EventParser.EventTable.EventTable;
 import EventParser.Frontend.App;
 import EventParser.Frontend.Console;
-import EventParser.Parser.parser;
+import EventParser.Parser.Parser;
 
 public class Main {
     public static final String DEFAULT_FILE_PATH = "res/historicalData.txt";
@@ -25,7 +25,7 @@ public class Main {
         }
 
         try {
-            parser parser = new parser(path);
+            Parser parser = new Parser(path);
             parser.parse();
 
             EventTable eventTable = new EventTable();

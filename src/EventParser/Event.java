@@ -141,6 +141,7 @@ public class Event {
         builder.append(" ".repeat(SUMMARY_ALIGNMENT));
         builder.append("Place: ");
         builder.append(place).append(", ").append(region).append(", ").append(country);
+        builder.append("\n");
 
 
         builder.append(" ".repeat(SUMMARY_ALIGNMENT));

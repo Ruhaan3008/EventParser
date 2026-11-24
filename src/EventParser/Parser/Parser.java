@@ -9,13 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class parser {
+public class Parser {
     public static final int EXPECTED_FIELD_COUNT = 11;
     private final String filePath;
 
     private List<Event> eventList;
 
-    public parser(String path){
+    public Parser(String path){
         filePath = path;
         eventList = new ArrayList<>();
     }
