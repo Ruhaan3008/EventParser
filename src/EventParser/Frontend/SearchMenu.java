@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.function.Function;
 
 public class SearchMenu implements Menu {
+    public String Heading() {return "Search Events by: ";}
     private String[] options = {
             "Country",
             "Category",

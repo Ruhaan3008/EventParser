@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.function.Function;
 
 public class MainMenu implements Menu {
+    public String Heading(){ return "Historical Event Menu";}
     private final String[] options = {
             "List",
             "Select",
@@ -51,7 +52,13 @@ public class MainMenu implements Menu {
         int startYear = context.ReadInt("Enter start year: ");
         int endYear = context.ReadInt("Enter end year: ");
 
+        if (startYear > endYear){
+            context.printLine("You have entered the year in the wrong order, but it will be corrected for you.");
+        }
+
         YearSpan yearSpan = new YearSpan(startYear, endYear);
+
+        context.printLine("Searching Events between " + yearSpan.startYear + " and " + yearSpan.endYear);
 
         var events = context.Search(SearchCriteria.YEAR_SPAN, yearSpan);
 

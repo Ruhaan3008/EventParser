@@ -24,13 +24,12 @@ public class Parser {
         return eventList.toArray(new Event[0]);
     }
 
-     public void Parse() throws ParseException{
+     public void Parse() throws ParseException, FileNotFoundException {
         Scanner file;
         try {
             file = new Scanner(new File(filePath));
         } catch (FileNotFoundException e) {
-            System.out.println("File not found: " + filePath);
-            return;
+            throw new FileNotFoundException(filePath);
         }
         while(file.hasNextLine()){
             String line = file.nextLine();
@@ -48,7 +47,7 @@ public class Parser {
         int i = 0;
         for (char c : charArray){
             if (i >= EXPECTED_FIELD_COUNT){
-                System.out.println("Token loop i exceeded: " + i);
+                throw new ParseException(line, i);
             }
 
             if (c == '|') {
@@ -61,14 +60,13 @@ public class Parser {
             buff.append(c);
         }
 
-        tokens[i] = buff.toString();
-
         if (i != EXPECTED_FIELD_COUNT - 1){
             //this seemed like the most relevant exception
             //just scrolled through the intellij autofill and found this
             throw new ParseException(line, i);
         }
 
+        tokens[i] = buff.toString();
         return new Event(tokens);
     }
 }

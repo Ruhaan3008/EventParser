@@ -12,19 +12,18 @@ public class App {
 
     private Menu menu = new MainMenu();
 
-    public Console GetConsole() {return console;}
-
     public boolean ShouldRun = true;
 
-    public App(EventTable eventTable){
+    public App(Console console, EventTable eventTable){
+        this.console = console;
         this.eventTable = eventTable;
-        console = new Console();
 
         context = new AppContext(this, console, eventTable);
     }
 
     public void Run(){
         while (ShouldRun) {
+            console.printLine(menu.Heading());
             for (int i = 0; i < menu.OptionCount(); i++) {
                 StringBuilder str = new StringBuilder(menu.Options(i));
 

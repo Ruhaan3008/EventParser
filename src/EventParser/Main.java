@@ -33,9 +33,10 @@ public class Main {
             EventTable eventTable = new EventTable();
             eventTable.AddEvents(parser.GetTokenList());
 
-            App app = new App(eventTable);
+            App app = new App(console, eventTable);
             app.Run();
-        } catch (ParseException e){
+        } catch (Exception e){
+            console.printLine("There was a parsing the file at : " + path);
             console.printLine(e.getMessage());
         }
     }
