@@ -2,6 +2,7 @@ package EventParser.EventTable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class LookUpTable {
     //index of name is the actual index
@@ -12,11 +13,12 @@ public class LookUpTable {
     }
 
     public int GetIndex(String name){
-        if (!namesMap.contains(name)){
-            namesMap.add(name);
+        String lowerName = name.toLowerCase();
+        if (!namesMap.contains(lowerName)){
+            namesMap.add(lowerName);
         }
 
-        return namesMap.indexOf(name);
+        return namesMap.indexOf(lowerName);
     }
 
     public String GetName(int index){
