@@ -63,7 +63,12 @@ public class parser {
         if (i != EXPECTED_FIELD_COUNT - 1){
             //this seemed like the most relevant exception
             //just scrolled through the intellij autofill and found this
-            throw new ParseException(line, i);
+            StringBuilder builder = new StringBuilder("Expected | count per line is ");
+            builder.append(EXPECTED_FIELD_COUNT);
+            builder.append(", but there were ").append(i+ 1).append(" | in the the line.");
+            builder.append("\n").append(line);
+
+            throw new ParseException(builder.toString(), i);
         }
 
         tokens[i] = buff.toString();

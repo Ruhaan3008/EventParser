@@ -55,7 +55,11 @@ public class EventTable {
     }
 
     private static int stringToInt(String number){
-        return Integer.parseInt(number);
+        try {
+            return Integer.parseInt(number);
+        } catch (NumberFormatException e) {
+            throw new NumberFormatException("Expected Number. " + number);
+        }
     }
 
     //object is like void* from c/cpp
