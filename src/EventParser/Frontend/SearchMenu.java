@@ -1,5 +1,7 @@
 package EventParser.Frontend;
 
+import EventParser.Event;
+import EventParser.EventPrintFormat;
 import EventParser.EventTable.SearchCriteria;
 
 import java.util.List;
@@ -50,9 +52,17 @@ public class SearchMenu implements Menu {
             return false;
         }
 
-        for (var event :events){
-            context.printLine(event.toString());
+        context.printLine();
+
+        context.printLine(Event.toStringCountrySearchHeading());
+
+        context.printLine(events[0].toStringCountrySearch(true, events.length));
+        for (int i = 1; i < events.length; i++){
+            Event event = events[i];
+            context.printLine(event.toString(EventPrintFormat.COUNTRY_SEARCH));
         }
+
+        context.printLine();
 
         return true;
     }
@@ -67,15 +77,25 @@ public class SearchMenu implements Menu {
             return false;
         }
 
-        for (var event :events){
-            context.printLine(event.toString());
+        context.printLine();
+
+        context.printLine(Event.toStringCategorySearchHeading());
+
+        context.printLine(events[0].toStringCategorySearch(true));
+        for (int i = 1; i < events.length; i++){
+            Event event = events[i];
+            context.printLine(event.toString(EventPrintFormat.CATEGORY_SEARCH));
         }
+
+        context.printLine();
 
         return true;
     }
 
     public static boolean Exit(AppContext context){
         context.printLine("Returning to Main Menu");
+        context.printLine();
+
         context.SwitchMenu(new MainMenu());
         return true;
     }

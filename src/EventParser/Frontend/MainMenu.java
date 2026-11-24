@@ -1,5 +1,7 @@
 package EventParser.Frontend;
 
+import EventParser.Event;
+import EventParser.EventPrintFormat;
 import EventParser.EventTable.SearchCriteria;
 import EventParser.EventTable.YearSpan;
 
@@ -72,16 +74,22 @@ public class MainMenu implements Menu {
             return false;
         }
 
+        context.printLine();
+
+        context.printLine(Event.toStringTableHeading());
         for (var event : events){
-            context.printLine(event.toString());
+            context.printLine(event.toString(EventPrintFormat.TABLE));
         }
+
+        context.printLine();
+
         return true;
     }
 
     public static boolean SelectFunction(AppContext context){
         int year = context.ReadInt("Enter a Year: ");
         var events = context.Search(SearchCriteria.YEAR, year);
-        if (events.length <= 0){
+        if (events.length == 0){
             context.printLine("No event found found for Year " + year);
             return false;
         }
@@ -91,7 +99,9 @@ public class MainMenu implements Menu {
         }
 
         for (var event : events){
-            context.printLine(event.toString());
+            context.printLine();
+            context.printLine(event.toString(EventPrintFormat.SUMMARY));
+            context.printLine();
         }
 
         return true;

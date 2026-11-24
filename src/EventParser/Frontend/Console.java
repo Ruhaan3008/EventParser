@@ -20,6 +20,9 @@ public class Console {
         while(!isValidInput){
             try{
                 input = scanner.nextInt();
+                //prevents bugs in read str func
+                //don't even ask
+                scanner.nextLine();
                 isValidInput = true;
             }
             catch(Exception e){
@@ -36,11 +39,12 @@ public class Console {
         this.print(prompt);
         boolean isValidInput = false;
 
-        String input = "";
+        String input = scanner.nextLine();
 
+        /*
         while(!isValidInput){
             try{
-                input = scanner.next();
+                input = scanner.nextLine();
                 isValidInput = true;
             }
             catch(Exception e){
@@ -48,7 +52,7 @@ public class Console {
                 this.printLine(prompt);
                 scanner.next();
             }
-        }
+        }*/
 
         return input.trim();
     }
