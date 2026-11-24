@@ -9,22 +9,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Parser {
+public class parser {
     public static final int EXPECTED_FIELD_COUNT = 11;
     private final String filePath;
 
     private List<Event> eventList;
 
-    public Parser(String path){
+    public parser(String path){
         filePath = path;
         eventList = new ArrayList<>();
     }
 
-    public Event[] GetTokenList(){
+    public Event[] getTokenList(){
         return eventList.toArray(new Event[0]);
     }
 
-     public void Parse() throws ParseException, FileNotFoundException {
+     public void parse() throws ParseException, FileNotFoundException {
         Scanner file;
         try {
             file = new Scanner(new File(filePath));
@@ -33,13 +33,13 @@ public class Parser {
         }
         while(file.hasNextLine()){
             String line = file.nextLine();
-            Event tokens = Tokenize(line);
+            Event tokens = tokenize(line);
 
             eventList.add(tokens);
         }
      }
 
-    private static Event Tokenize(String line) throws ParseException{
+    private static Event tokenize(String line) throws ParseException{
         String[] tokens = new String[EXPECTED_FIELD_COUNT];
 
         char[] charArray = line.toCharArray();

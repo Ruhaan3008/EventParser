@@ -20,10 +20,10 @@ public class AppContext {
         searchTable = eventTable;
     }
 
-    public int ReadInt(String prompt){
+    public int readInt(String prompt){
         return console.readInt(prompt);
     }
-    public String ReadString(String prompt){ return console.readString(prompt);}
+    public String readString(String prompt){ return console.readString(prompt);}
 
     public void printLine(String out){
         console.printLine(out);
@@ -33,15 +33,11 @@ public class AppContext {
         console.printLine();
     }
 
-    public void print(String out){
-        console.print(out);
-    }
+    public Event[] search(SearchCriteria criteria, Object toSearch){return searchTable.search(criteria, toSearch);}
 
-    public Event[] Search(SearchCriteria criteria, Object toSearch){return searchTable.Search(criteria, toSearch);}
+    public void switchMenu(Menu menu){ app.switchMenu(menu);}
 
-    public void SwitchMenu(Menu menu){ app.SwitchMenu(menu);}
-
-    public void StopApp(){
+    public void stopApp(){
         app.ShouldRun = false;
     }
 }

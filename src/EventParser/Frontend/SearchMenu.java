@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.function.Function;
 
 public class SearchMenu implements Menu {
-    public String Heading() {return "Search Events by: ";}
+    public String heading() {return "Search Events by: ";}
     private String[] options = {
             "Country",
             "Category",
@@ -16,16 +16,16 @@ public class SearchMenu implements Menu {
     };
 
     private List<Function<AppContext, Boolean>> functions = List.of(
-            SearchMenu::SearchCountry,
-            SearchMenu::SearchCategory,
-            SearchMenu::Exit
+            SearchMenu::searchCountry,
+            SearchMenu::searchCategory,
+            SearchMenu::exit
     );
 
     @Override
-    public int OptionCount() {return 3;}
+    public int optionCount() {return 3;}
 
     @Override
-    public String Options(int index){
+    public String options(int index){
         if (index >= options.length || index < 0){
             return "";
         }
@@ -34,7 +34,7 @@ public class SearchMenu implements Menu {
     }
 
     @Override
-    public Function<AppContext, Boolean> OptionFunction(int index){
+    public Function<AppContext, Boolean> optionFunction(int index){
         if (index >= functions.toArray().length|| index < 0){
             throw new RuntimeException("Error, wrong option selected");
         }
@@ -42,10 +42,10 @@ public class SearchMenu implements Menu {
         return functions.get(index);
     }
 
-    public static boolean SearchCountry(AppContext context){
-        String country = context.ReadString("Enter a Country: ");
+    public static boolean searchCountry(AppContext context){
+        String country = context.readString("Enter a Country: ");
 
-        var events = context.Search(SearchCriteria.COUNTRY, country);;
+        var events = context.search(SearchCriteria.COUNTRY, country);;
 
         if (events.length == 0){
             context.printLine("No results found for : " + country);
@@ -67,10 +67,10 @@ public class SearchMenu implements Menu {
         return true;
     }
 
-    public static boolean SearchCategory(AppContext context){
-        String category = context.ReadString("Enter a Category: ");
+    public static boolean searchCategory(AppContext context){
+        String category = context.readString("Enter a Category: ");
 
-        var events = context.Search(SearchCriteria.CATEGORY, category);
+        var events = context.search(SearchCriteria.CATEGORY, category);
 
         if (events.length == 0){
             context.printLine("No results found for : " + category);
@@ -92,11 +92,11 @@ public class SearchMenu implements Menu {
         return true;
     }
 
-    public static boolean Exit(AppContext context){
+    public static boolean exit(AppContext context){
         context.printLine("Returning to Main Menu");
         context.printLine();
 
-        context.SwitchMenu(new MainMenu());
+        context.switchMenu(new MainMenu());
         return true;
     }
 }

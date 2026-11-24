@@ -17,11 +17,11 @@ public class YearSpan {
     }
 
     //check if the year is year span
-    public boolean YearInYearSpan(int year){
+    public boolean yearInYearSpan(int year){
         return (year >= startYear) && (year <= endYear);
     }
 
-    public boolean InYearSpan(YearSpan yearSpan){
+    public boolean inYearSpan(YearSpan yearSpan){
         return (yearSpan.startYear <= startYear) && (yearSpan.endYear >= endYear);
     }
 }

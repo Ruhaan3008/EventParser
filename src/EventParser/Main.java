@@ -1,12 +1,9 @@
 package EventParser;
 
 import EventParser.EventTable.EventTable;
-import EventParser.EventTable.SearchCriteria;
 import EventParser.Frontend.App;
 import EventParser.Frontend.Console;
-import EventParser.Parser.Parser;
-
-import java.text.ParseException;
+import EventParser.Parser.parser;
 
 public class Main {
     public static final String DEFAULT_FILE_PATH = "res/historicalData.txt";
@@ -16,6 +13,7 @@ public class Main {
 
         String path;
         if (args.length == 1){
+            console.printLine("Switching to file at: " + args[0]);
             path = args[0];
         }
         else {
@@ -27,14 +25,14 @@ public class Main {
         }
 
         try {
-            Parser parser = new Parser(path);
-            parser.Parse();
+            parser parser = new parser(path);
+            parser.parse();
 
             EventTable eventTable = new EventTable();
-            eventTable.AddEvents(parser.GetTokenList());
+            eventTable.addEvents(parser.getTokenList());
 
             App app = new App(console, eventTable);
-            app.Run();
+            app.run();
         } catch (Exception e){
             console.printLine("There was a parsing the file at : " + path);
             console.printLine(e.getMessage());

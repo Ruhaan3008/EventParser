@@ -41,19 +41,6 @@ public class Console {
 
         String input = scanner.nextLine();
 
-        /*
-        while(!isValidInput){
-            try{
-                input = scanner.nextLine();
-                isValidInput = true;
-            }
-            catch(Exception e){
-                this.printLine("Invalid!! You need to enter a word.");
-                this.printLine(prompt);
-                scanner.next();
-            }
-        }*/
-
         return input.trim();
     }
 

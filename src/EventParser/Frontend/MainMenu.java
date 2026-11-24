@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.function.Function;
 
 public class MainMenu implements Menu {
-    public String Heading(){ return "Historical Event Menu";}
+    public String heading(){ return "Historical Event Menu";}
     private final String[] options = {
             "List",
             "Select",
@@ -21,19 +21,19 @@ public class MainMenu implements Menu {
     //https://stackoverflow.com/questions/75513275/how-do-i-create-a-list-of-functions-in-java
     //note this can only be a list, making it an array just errors out
     private List<Function<AppContext, Boolean>> functions = List.of(
-            MainMenu::ListFunction,
-            MainMenu::SelectFunction,
-            MainMenu::SearchFunction,
-            MainMenu::ExitFunction
+            MainMenu::listFunction,
+            MainMenu::selectFunction,
+            MainMenu::searchFunction,
+            MainMenu::exitFunction
     );
 
     @Override
-    public int OptionCount() {
+    public int optionCount() {
         return options.length;
     }
 
     @Override
-    public String Options(int index){
+    public String options(int index){
         if (index >= options.length || index < 0){
             return "";
         }
@@ -42,7 +42,7 @@ public class MainMenu implements Menu {
     }
 
     @Override
-    public Function<AppContext, Boolean> OptionFunction(int index){
+    public Function<AppContext, Boolean> optionFunction(int index){
         if (index >= functions.toArray().length|| index < 0){
             throw new RuntimeException("Error, wrong option selected");
         }
@@ -50,9 +50,9 @@ public class MainMenu implements Menu {
         return functions.get(index);
     }
 
-    public static boolean ListFunction(AppContext context){
-        int startYear = context.ReadInt("Enter start year: ");
-        int endYear = context.ReadInt("Enter end year: ");
+    public static boolean listFunction(AppContext context){
+        int startYear = context.readInt("Enter start year: ");
+        int endYear = context.readInt("Enter end year: ");
 
         if (startYear > endYear){
             context.printLine("You have entered the year in the wrong order, but it will be corrected for you.");
@@ -62,7 +62,7 @@ public class MainMenu implements Menu {
 
         context.printLine("Searching Events between " + yearSpan.startYear + " and " + yearSpan.endYear);
 
-        var events = context.Search(SearchCriteria.YEAR_SPAN, yearSpan);
+        var events = context.search(SearchCriteria.YEAR_SPAN, yearSpan);
 
         if (events.length <= 0){
             StringBuilder str = new StringBuilder("No event in were found between ");
@@ -86,9 +86,9 @@ public class MainMenu implements Menu {
         return true;
     }
 
-    public static boolean SelectFunction(AppContext context){
-        int year = context.ReadInt("Enter a Year: ");
-        var events = context.Search(SearchCriteria.YEAR, year);
+    public static boolean selectFunction(AppContext context){
+        int year = context.readInt("Enter a Year: ");
+        var events = context.search(SearchCriteria.YEAR, year);
         if (events.length == 0){
             context.printLine("No event found found for Year " + year);
             return false;
@@ -107,14 +107,14 @@ public class MainMenu implements Menu {
         return true;
     }
 
-    public static boolean SearchFunction(AppContext context){
-        context.SwitchMenu(new SearchMenu());
+    public static boolean searchFunction(AppContext context){
+        context.switchMenu(new SearchMenu());
         return true;
     }
 
-    public static boolean ExitFunction(AppContext context){
+    public static boolean exitFunction(AppContext context){
         context.printLine("Closing the Program...");
-        context.StopApp();
+        context.stopApp();
         return true;
     }
 }

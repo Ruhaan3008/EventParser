@@ -20,22 +20,22 @@ public class EventTable {
     private List<SearchEvent> searchEvents = new ArrayList<SearchEvent>();
     private List<Event> events = new ArrayList<>();
 
-    public void AddEvents(Event[] rawTokenList){
+    public void addEvents(Event[] rawTokenList){
         for (Event event : rawTokenList){
-            this.AddEvent(event);
+            this.addEvent(event);
         }
     }
 
-    public void AddEvent(Event tokens){
+    public void addEvent(Event tokens){
         SearchEvent event = new SearchEvent();
 
-        event.id = StringToInt(tokens.id);
+        event.id = stringToInt(tokens.id);
 
-        event.category = categoryLUT.GetIndex(tokens.category);
-        event.country = countryLUT.GetIndex(tokens.country);
+        event.category = categoryLUT.getIndex(tokens.category);
+        event.country = countryLUT.getIndex(tokens.country);
 
-        int startYear = StringToInt(tokens.startYear);
-        int endYear = StringToInt(tokens.endYear);
+        int startYear = stringToInt(tokens.startYear);
+        int endYear = stringToInt(tokens.endYear);
 
         event.timeSpan = new YearSpan(startYear, endYear);
 
@@ -43,19 +43,7 @@ public class EventTable {
         events.add(tokens);
     }
 
-    //private because this would require exposing event class
-    private String GetEventString(SearchEvent searchEvent){
-        int id = searchEvent.id;
-        String isStr = "" + id;
-        for (Event event : events){
-            if (Objects.equals(event.id, isStr)){
-                return event.toString();
-            }
-        }
-        return "";
-    }
-
-    private Event GetEvent(SearchEvent searchEvent){
+    private Event getEvent(SearchEvent searchEvent){
         int id = searchEvent.id;
         String isStr = "" + id;
         for (Event event : events){
@@ -66,33 +54,33 @@ public class EventTable {
         return null;
     }
 
-    private static int StringToInt(String number){
+    private static int stringToInt(String number){
         return Integer.parseInt(number);
     }
 
     //object is like void* from c/cpp
     //returns event string
-    public Event[] Search (SearchCriteria criteria, Object toSearch){
+    public Event[] search(SearchCriteria criteria, Object toSearch){
         SearchEvent[] matches = null;
         switch(criteria){
             case YEAR:
                 int year = (Integer) toSearch;
-                matches = SearchYear(year);
+                matches = searchYear(year);
                 break;
 
             case YEAR_SPAN:
                 YearSpan timeSpan = (YearSpan) toSearch;
-                matches = SearchYearSpan(timeSpan);
+                matches = searchYearSpan(timeSpan);
                 break;
 
             case COUNTRY:
                 String country = (String) toSearch;
-                matches = SearchCountry(country);
+                matches = searchCountry(country);
                 break;
 
             case CATEGORY:
                 String category = (String) toSearch;
-                matches = SearchCategory(category);
+                matches = searchCategory(category);
                 break;
         }
 
@@ -103,17 +91,17 @@ public class EventTable {
         Event[] results = new Event[matches.length];
 
         for (int i = 0; i < results.length; i++ ){
-            results[i] = GetEvent(matches[i]);
+            results[i] = getEvent(matches[i]);
         }
 
         return results;
     }
 
-    private SearchEvent[] SearchYear(int year){
+    private SearchEvent[] searchYear(int year){
         List<SearchEvent> matches = new ArrayList<>();
 
         for (SearchEvent event : searchEvents){
-            if (!event.timeSpan.YearInYearSpan(year)){
+            if (!event.timeSpan.yearInYearSpan(year)){
                 continue;
             }
 
@@ -123,11 +111,11 @@ public class EventTable {
         return matches.toArray(new SearchEvent[0]);
     }
 
-    private SearchEvent[] SearchYearSpan(YearSpan yearSpan){
+    private SearchEvent[] searchYearSpan(YearSpan yearSpan){
         List<SearchEvent> matches = new ArrayList<>();
 
         for (SearchEvent event : searchEvents){
-            if (!event.timeSpan.InYearSpan(yearSpan)){
+            if (!event.timeSpan.inYearSpan(yearSpan)){
                 continue;
             }
             matches.add(event);
@@ -135,8 +123,8 @@ public class EventTable {
         return matches.toArray(new SearchEvent[0]);
     }
 
-    private SearchEvent[] SearchCountry(String country){
-        int index = countryLUT.GetIndex(country);
+    private SearchEvent[] searchCountry(String country){
+        int index = countryLUT.getIndex(country);
 
         List<SearchEvent> matches = new ArrayList<>();
 
@@ -151,8 +139,8 @@ public class EventTable {
         return matches.toArray(new SearchEvent[0]);
     }
 
-    private SearchEvent[] SearchCategory(String category){
-        int index = categoryLUT.GetIndex(category);
+    private SearchEvent[] searchCategory(String category){
+        int index = categoryLUT.getIndex(category);
 
         List<SearchEvent> matches = new ArrayList<>();
 

@@ -80,43 +80,43 @@ public class Event {
         StringBuilder result = new StringBuilder();
 
         if (includeID) {
-            AddHeading(result, "ID:");
-            AddContent(result, id);
+            addHeading(result, "ID:");
+            addContent(result, id);
         }
 
-        AddHeading(result, "Date:");
-        AddContent(result, date);
+        addHeading(result, "Date:");
+        addContent(result, date);
 
-        AddHeading(result, "Event Name:");
-        AddContent(result, name);
+        addHeading(result, "Event Name:");
+        addContent(result, name);
 
-        AddHeading(result, "Category:");
-        AddContent(result, category);
+        addHeading(result, "Category:");
+        addContent(result, category);
 
-        AddHeading(result, "Place:");
-        AddContent(result, place);
+        addHeading(result, "Place:");
+        addContent(result, place);
 
-        AddHeading(result, "Region:");
-        AddContent(result, region);
+        addHeading(result, "Region:");
+        addContent(result, region);
 
-        AddHeading(result, "Country:");
-        AddContent(result, country);
+        addHeading(result, "Country:");
+        addContent(result, country);
 
-        AddHeading(result, "Character:");
-        AddContent(result, character);
+        addHeading(result, "Character:");
+        addContent(result, character);
 
-        AddHeading(result, "Character Role:");
-        AddContent(result, characterRole);
+        addHeading(result, "Character Role:");
+        addContent(result, characterRole);
 
-        AddHeading(result, "Start Year:");
-        AddContent(result, startYear);
+        addHeading(result, "Start Year:");
+        addContent(result, startYear);
 
-        AddHeading(result, "End Year:");
-        AddContent(result, endYear);
+        addHeading(result, "End Year:");
+        addContent(result, endYear);
         return result.toString();
     }
 
-    private void AddHeading(StringBuilder builder, String heading){
+    private void addHeading(StringBuilder builder, String heading){
         builder.append(heading);
 
         int padding = GENERIC_HEADING_PRINT_ALIGNMENT - heading.length();
@@ -125,7 +125,7 @@ public class Event {
         //found out about this amazing func called repeat
         builder.append(" ".repeat(padding));
     }
-    private void AddContent(StringBuilder builder, String content){
+    private void addContent(StringBuilder builder, String content){
         builder.append(content).append('\n');
     }
 
@@ -153,13 +153,13 @@ public class Event {
         StringBuilder builder= new StringBuilder();
         builder.append("|");
 
-        AddWithPadding(builder, "Year", TABLE_YEAR_ALIGNMENT);
+        addWithPadding(builder, "Year", TABLE_YEAR_ALIGNMENT);
 
-        AddWithPadding(builder, "Event ID", TABLE_ID_ALIGNMENT);
+        addWithPadding(builder, "Event ID", TABLE_ID_ALIGNMENT);
 
-        AddWithPadding(builder, "Event", TABLE_NAME_ALIGNMENT);
+        addWithPadding(builder, "Event", TABLE_NAME_ALIGNMENT);
 
-        AddWithPadding(builder, "Region", TABLE_REGION_ALIGNMENT);
+        addWithPadding(builder, "Region", TABLE_REGION_ALIGNMENT);
 
         return builder.toString();
     }
@@ -168,13 +168,13 @@ public class Event {
         StringBuilder builder= new StringBuilder();
         builder.append("|");
 
-        AddWithPadding(builder, startYear, TABLE_YEAR_ALIGNMENT);
+        addWithPadding(builder, startYear, TABLE_YEAR_ALIGNMENT);
 
-        AddWithPadding(builder, id, TABLE_ID_ALIGNMENT);
+        addWithPadding(builder, id, TABLE_ID_ALIGNMENT);
 
-        AddWithPadding(builder, name, TABLE_NAME_ALIGNMENT);
+        addWithPadding(builder, name, TABLE_NAME_ALIGNMENT);
 
-        AddWithPadding(builder, region, TABLE_REGION_ALIGNMENT);
+        addWithPadding(builder, region, TABLE_REGION_ALIGNMENT);
 
         return builder.toString();
     }
@@ -183,11 +183,11 @@ public class Event {
         StringBuilder builder = new StringBuilder();
         builder.append("|");
 
-        AddWithPadding(builder, "Country", SEARCH_COUNTRY_NAME_ALIGNMENT);
+        addWithPadding(builder, "Country", SEARCH_COUNTRY_NAME_ALIGNMENT);
 
-        AddWithPadding(builder, "No of Events", SEARCH_COUNTRY_COUNT_ALIGNMENT);
+        addWithPadding(builder, "No of Events", SEARCH_COUNTRY_COUNT_ALIGNMENT);
 
-        AddWithPadding(builder, "Details", SEARCH_COUNTRY_DETAILS_ALIGNMENT);
+        addWithPadding(builder, "Details", SEARCH_COUNTRY_DETAILS_ALIGNMENT);
 
         return builder.toString();
     }
@@ -196,16 +196,16 @@ public class Event {
         StringBuilder builder = new StringBuilder();
         builder.append("|");
 
-        AddWithPadding(builder, includeCountry? country : "", SEARCH_COUNTRY_NAME_ALIGNMENT);
+        addWithPadding(builder, includeCountry? country : "", SEARCH_COUNTRY_NAME_ALIGNMENT);
 
         String countStr = String.valueOf(count);
-        AddWithPadding(builder, count > 0?countStr : "", SEARCH_COUNTRY_COUNT_ALIGNMENT);
+        addWithPadding(builder, count > 0?countStr : "", SEARCH_COUNTRY_COUNT_ALIGNMENT);
 
         StringBuilder details = new StringBuilder(startYear);
         details.append(", ID: ").append(id);
         details.append(", ").append(name);
 
-        AddWithPadding(builder, details.toString(), SEARCH_COUNTRY_DETAILS_ALIGNMENT);
+        addWithPadding(builder, details.toString(), SEARCH_COUNTRY_DETAILS_ALIGNMENT);
 
         return builder.toString();
     }
@@ -214,11 +214,11 @@ public class Event {
         StringBuilder builder = new StringBuilder();
         builder.append("|");
 
-        AddWithPadding(builder, "Category", SEARCH_CATEGORY_NAME_ALIGNMENT);
+        addWithPadding(builder, "Category", SEARCH_CATEGORY_NAME_ALIGNMENT);
 
-        AddWithPadding(builder, "Event", SEARCH_CATEGORY_EVENT_ALIGNMENT);
+        addWithPadding(builder, "Event", SEARCH_CATEGORY_EVENT_ALIGNMENT);
 
-        AddWithPadding(builder, "Character and Role", SEARCH_CATEGORY_CHARACTER_ALIGNMENT);
+        addWithPadding(builder, "Character and Role", SEARCH_CATEGORY_CHARACTER_ALIGNMENT);
 
         return builder.toString();
     }
@@ -227,24 +227,24 @@ public class Event {
         StringBuilder builder = new StringBuilder();
         builder.append("|");
 
-        AddWithPadding(builder, includeCategory? category : "", SEARCH_CATEGORY_NAME_ALIGNMENT);
+        addWithPadding(builder, includeCategory? category : "", SEARCH_CATEGORY_NAME_ALIGNMENT);
 
         StringBuilder eventDetails = new StringBuilder();
         eventDetails.append(id);
         eventDetails.append(" (").append(startYear).append(")");
 
-        AddWithPadding(builder, eventDetails.toString(), SEARCH_CATEGORY_EVENT_ALIGNMENT);
+        addWithPadding(builder, eventDetails.toString(), SEARCH_CATEGORY_EVENT_ALIGNMENT);
 
         StringBuilder characterAndRole = new StringBuilder();
         characterAndRole.append(character).append(", ");
         characterAndRole.append(characterRole);
 
-        AddWithPadding(builder, characterAndRole.toString(), SEARCH_CATEGORY_CHARACTER_ALIGNMENT);
+        addWithPadding(builder, characterAndRole.toString(), SEARCH_CATEGORY_CHARACTER_ALIGNMENT);
 
         return builder.toString();
     }
 
-    private static void AddWithPadding(StringBuilder builder, String content, int padding){
+    private static void addWithPadding(StringBuilder builder, String content, int padding){
         builder.append(content);
 
         int additionalPadding = padding - content.length();
